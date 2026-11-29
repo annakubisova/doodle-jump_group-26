@@ -1,17 +1,24 @@
 class MovingPlatform extends Platform {
     constructor(x, y) {
         super(x, y);
-        this.speed = 2;
+        this.speed = random([-1.5, 1.5]); // Speed of movement and random direction
+        this.range = 70; // Range of movement
+        this.minX = max(0, x - this.range);
+        this.maxX = min(width - this.width, x + this.range);
     }
 
     update() {
         this.x += this.speed;
-        if (this.x < 0) {
-            this.x + 0;
-            this.speed *= -1;
-        } else if (this.x + this.width > width) {
-            this.x = width - this.width;
+        if (this.x < this.minX || this.x > this.maxX) {
             this.speed *= -1;
         }
     }
+    
+    //Making the moving platforms blue
+    draw() {
+    stroke(30);
+    strokeWeight(2);
+    fill(90, 150, 220);
+    rect(this.x, this.y, this.width, this.height, 6);
+  }
 }
