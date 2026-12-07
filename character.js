@@ -9,11 +9,21 @@ class Character {
     this.gravity = 0.4;
     this.jumpForce = -10;
     this.speed = 5;
+    this.rocketDuration = 180;
+    this.rocketTimer = 0;
+    this.rocketSpeed = -15;
   }
 
   update() {
     this.handleInput();
-    this.velocityY += this.gravity;
+
+    if (this.hasRocket()) {
+      this.velocityY = this.rocketSpeed;
+      this.rocketTimer--;
+    } else {
+      this.velocityY += this.gravity;
+    }
+
     this.y += this.velocityY;
     this.wrapAroundEdges();
   }
@@ -41,6 +51,17 @@ class Character {
 
   jump() {
     this.velocityY = this.jumpForce;
+  }
+  superJump() {
+    this.velocityY = this.jumpForce * 1.8;
+  }
+
+  startRocket() {
+    this.rocketTimer = this.rocketDuration;
+  }
+
+  hasRocket() {
+    return this.rocketTimer > 0;
   }
 
   isFalling() {
@@ -76,6 +97,10 @@ class Character {
     // Stretch taller after jumping, back to normal at the top of the jump
     const stretch = map(this.velocityY, this.jumpForce, 0, 1.15, 1, true);
     scale(1 / stretch, stretch);
+
+    if (this.hasRocket()) {
+      this.drawRocketPack();
+    }
 
     stroke(30);
     strokeWeight(2.5);
@@ -137,5 +162,12 @@ class Character {
     arc(7, -1, 10, 6, 0, PI);
 
     pop();
+  }
+
+  drawRocketPack() {
+    stroke(30);
+    strokeWeight(2);
+    fill(230, 60, 60);
+    rect(-32, -12, 14, 26, 4);
   }
 }

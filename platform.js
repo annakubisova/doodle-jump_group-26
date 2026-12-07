@@ -10,6 +10,14 @@ class Platform {
     // Base platform does not move, so no update logic here
   }
 
+  canBeLandedOn() {
+    return true;
+  }
+
+  onLand(character) {
+    character.jump();
+  }
+
   draw() {
     stroke(30);
     strokeWeight(2);
