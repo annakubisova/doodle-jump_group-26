@@ -1,0 +1,7 @@
+body {
+  margin: 0;
+  background: #dfeaf2;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}

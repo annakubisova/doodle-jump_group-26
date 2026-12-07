@@ -9,17 +9,17 @@ class Character {
     this.gravity = 0.4;
     this.jumpForce = -10;
     this.speed = 5;
-    this.rocketDuration = 180;
-    this.rocketTimer = 0;
-    this.rocketSpeed = -15;
+    this.flyDuration = 180;
+    this.flyTimer = 0;
+    this.flySpeed = -15;
   }
 
   update() {
     this.handleInput();
 
-    if (this.hasRocket()) {
-      this.velocityY = this.rocketSpeed;
-      this.rocketTimer--;
+    if (this.isFlying()) {
+      this.velocityY = this.flySpeed;
+      this.flyTimer--;
     } else {
       this.velocityY += this.gravity;
     }
@@ -56,12 +56,12 @@ class Character {
     this.velocityY = this.jumpForce * 1.8;
   }
 
-  startRocket() {
-    this.rocketTimer = this.rocketDuration;
+  startFlying() {
+    this.flyTimer = this.flyDuration;
   }
 
-  hasRocket() {
-    return this.rocketTimer > 0;
+  isFlying() {
+    return this.flyTimer > 0;
   }
 
   isFalling() {
@@ -98,8 +98,12 @@ class Character {
     const stretch = map(this.velocityY, this.jumpForce, 0, 1.15, 1, true);
     scale(1 / stretch, stretch);
 
-    if (this.hasRocket()) {
-      this.drawRocketPack();
+    noStroke();
+    fill(70, 90, 100, 25);
+    ellipse(0, 30, 38, 8);
+
+    if (this.isFlying()) {
+      this.drawWings();
     }
 
     stroke(30);
@@ -133,6 +137,10 @@ class Character {
     fill(255, 215, 140);
     ellipse(3, 15, 22, 10);
 
+    fill(255, 120, 110, 150);
+    ellipse(-12, 1, 7, 4);
+    ellipse(19, 1, 7, 4);
+
     // Scarf around the neck
     stroke(30);
     strokeWeight(2);
@@ -164,10 +172,22 @@ class Character {
     pop();
   }
 
-  drawRocketPack() {
+  drawWings() {
+    const flap = sin(frameCount * 0.4) * 0.35;
     stroke(30);
     strokeWeight(2);
-    fill(230, 60, 60);
-    rect(-32, -12, 14, 26, 4);
+    fill(255);
+
+    push();
+    translate(-18, -2);
+    rotate(0.5 + flap);
+    ellipse(-10, 0, 28, 14);
+    pop();
+
+    push();
+    translate(18, -2);
+    rotate(-0.5 - flap);
+    ellipse(10, 0, 28, 14);
+    pop();
   }
 }

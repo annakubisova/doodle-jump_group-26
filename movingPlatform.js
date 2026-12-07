@@ -16,9 +16,19 @@ class MovingPlatform extends Platform {
     
     //Making the moving platforms blue
     draw() {
+    push();
+    noStroke();
+    fill(50, 100, 150, 55);
+    rect(this.x + 5, this.y + 8, this.width, this.height, 7);
+
     stroke(30);
     strokeWeight(2);
     fill(90, 150, 220);
     rect(this.x, this.y, this.width, this.height, 6);
+
+    noStroke();
+    fill(170, 210, 250);
+    rect(this.x + 5, this.y + 3, this.width - 10, 4, 3);
+    pop();
   }
 }
