@@ -164,7 +164,7 @@ function removeOffscreenObjects() {
       powerUps.splice(i, 1);
     }
   }
-  enemies = enemies.filter((enemy) => enemy.y < height + enemy.height);
+  enemies = enemies.filter((enemy) => enemy.y < height + enemy.height && !enemy.hasLeftScreen());
 }
 
 // Makes the game endless

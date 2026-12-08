@@ -1,19 +1,21 @@
 class Enemy {
-  constructor(x, y) {
-    this.x = x;
+  constructor(y) {
     this.y = y;
     this.width = 48;
     this.height = 36;
-    this.velocityX = random([-1, 1]) * random(1.5, 2.2);
+    const speed = random(1.5, 2.2); 
+
+    if (random(1) < 0.5) {
+      this.x = -this.width / 2;
+      this.velocityX = speed;
+    } else {
+      this.x = width + this.width / 2;
+      this.velocityX = -speed;
+    }
   }
 
   update() {
     this.x += this.velocityX;
-
-    if (this.x < this.width / 2 || this.x > width - this.width / 2) {
-      this.velocityX *= -1;
-      this.x = constrain(this.x, this.width / 2, width - this.width / 2);
-    }
   }
 
   hits(character) {
@@ -25,6 +27,14 @@ class Enemy {
       character.y < this.y + hitboxHeight / 2 &&
       character.y + character.height > this.y - hitboxHeight / 2
     );
+  }
+
+  hasLeftScreen() {
+    if (this.velocityX > 0) {
+      return this.x - this.width / 2 > width;
+    } else {
+      return this.x + this.width / 2 < 0;
+    }
   }
 
   draw() {
